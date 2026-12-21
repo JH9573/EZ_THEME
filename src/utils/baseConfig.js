@@ -11,8 +11,12 @@ const getConfig = (key, defaultValue) => {
     return defaultValue;
 };
 
-const mergeDeep = (target, source) => {
+export const mergeDeep = (target, source) => {
     if (!source) return target;
+    // 默认值和配置值不都是对象时（比如默认是一个链接字符串、配置里写成
+    // {deb, rpm} 对象），以配置为准。否则 {...字符串} 会把字符串拆成
+    // {0: 'h', 1: 't', ...}，配置里的对象反而被丢掉。
+    if (!isObject(target) || !isObject(source)) return source;
     const output = {...target};
 
     if (isObject(target) && isObject(source)) {
