@@ -507,6 +507,24 @@
       margin-bottom: 20px;
     }
 
+    /* 同一平台有多个安装包时（macOS 芯片、Linux deb / rpm）并排显示多个按钮 */
+    .client-card .variant-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .client-card .variant-buttons .button {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+
+    .client-card .variant-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
     .cta {
       padding: 100px 5%;
       background-color: var(--section-bg);
@@ -1031,6 +1049,17 @@
         <p>适用于 Mac 电脑的客户端</p>
         <a href="https://github.com/releases/latest" class="button primary-button" target="_blank" rel="noopener noreferrer">下载</a>
       </div>
+      <!-- 默认隐藏：配置里 showLinux 为 true 且配了 linux 链接时才显示 -->
+      <div class="client-card" id="linuxClient" style="display: none">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-terminal-2">
+          <path d="M8 9l3 3l-3 3"></path>
+          <path d="M13 15l3 0"></path>
+          <path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"></path>
+        </svg>
+        <h4>Linux</h4>
+        <p>适用于 Linux 桌面的客户端</p>
+        <a href="#" class="button primary-button" target="_blank" rel="noopener noreferrer">下载</a>
+      </div>
     </div>
   </section>
 
@@ -1277,10 +1306,60 @@
             if (!config.CLIENT_CONFIG.showAndroid) document.getElementById('androidClient').style.display = 'none';
             if (!config.CLIENT_CONFIG.showWindows) document.getElementById('windowsClient').style.display = 'none';
             if (!config.CLIENT_CONFIG.showMacOS) document.getElementById('macosClient').style.display = 'none';
+            if (config.CLIENT_CONFIG.showLinux && clientLinks.linux) {
+              document.getElementById('linuxClient').style.display = '';
+            }
             
+            // 同一平台有多个安装包时（链接写成对象），按钮文字和顺序
+            const variantButtons = {
+              macos: [['arm64', 'Apple 芯片'], ['amd64', 'Intel 芯片']],
+              linux: [['deb', 'DEB'], ['rpm', 'RPM']]
+            };
+            const variantNotes = {
+              macos: '不确定选哪个：苹果菜单 →「关于本机」看芯片',
+              linux: 'Ubuntu / Debian / Deepin / UOS 选 DEB，Fedora / openSUSE 选 RPM'
+            };
+
+            // 链接是对象时，把卡片里的单个下载按钮换成每个安装包一个按钮
+            const expandVariants = (elementId, platform, links) => {
+              const card = document.getElementById(elementId);
+              const original = card && card.querySelector('.button');
+              if (!original) return;
+              const known = variantButtons[platform] || [];
+              const keys = known.map(([key]) => key).filter((key) => links[key]);
+              Object.keys(links).forEach((key) => {
+                if (links[key] && !keys.includes(key)) keys.push(key);
+              });
+              if (keys.length === 0) return;
+              const wrap = document.createElement('div');
+              wrap.className = 'variant-buttons';
+              keys.forEach((key) => {
+                const label = (known.find(([k]) => k === key) || [key, key])[1];
+                const btn = original.cloneNode(false);
+                btn.textContent = label;
+                btn.href = links[key];
+                btn.onclick = function (e) {
+                  e.preventDefault();
+                  window.open(links[key], '_blank', 'noopener,noreferrer');
+                };
+                wrap.appendChild(btn);
+              });
+              original.replaceWith(wrap);
+              if (variantNotes[platform] && keys.length > 1) {
+                const note = document.createElement('p');
+                note.className = 'variant-note';
+                note.textContent = variantNotes[platform];
+                wrap.after(note);
+              }
+            };
+
             // 设置下载链接
-            const setDownloadLink = (elementId, linkUrl) => {
+            const setDownloadLink = (elementId, linkUrl, platform) => {
               if (!linkUrl) return;
+              if (typeof linkUrl === 'object') {
+                expandVariants(elementId, platform, linkUrl);
+                return;
+              }
               
               document.querySelectorAll(`#${elementId} .button`).forEach(btn => {
                 if (linkUrl && linkUrl !== '#' && linkUrl !== '') {
@@ -1300,7 +1379,8 @@
             setDownloadLink('iosClient', clientLinks.ios);
             setDownloadLink('androidClient', clientLinks.android);
             setDownloadLink('windowsClient', clientLinks.windows);
-            setDownloadLink('macosClient', clientLinks.macos);
+            setDownloadLink('macosClient', clientLinks.macos, 'macos');
+            setDownloadLink('linuxClient', clientLinks.linux, 'linux');
             
             // console.log('客户端下载链接已设置:', clientLinks);
           } catch (error) {

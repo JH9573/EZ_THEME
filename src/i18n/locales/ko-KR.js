@@ -217,6 +217,19 @@ export default {
     pendingTickets: '답변 대기 티켓',
     pendingInvites: '관리자 처리 대기 커미션',
     officialClients: '공식 클라이언트',
+    chooseClientPackage: '설치 파일 선택',
+    clientVariants: {
+        macos: {
+            arm64: {name: 'Apple 실리콘 (M1 / M2 / M3 / M4)', desc: '2020년 말 이후 출시된 대부분의 Mac'},
+            amd64: {name: 'Intel', desc: 'Intel 프로세서를 쓰는 이전 Mac'},
+            hint: '잘 모르겠다면: Apple 메뉴 → 이 Mac에 관하여에서 칩 또는 프로세서 항목을 확인하세요.'
+        },
+        linux: {
+            deb: {name: 'DEB 패키지', desc: 'Ubuntu, Debian, Linux Mint, Deepin, UOS 등'},
+            rpm: {name: 'RPM 패키지', desc: 'Fedora, openSUSE, RHEL / Rocky / AlmaLinux 등'},
+            hint: '잘 모르겠다면: apt로 프로그램을 설치하면 DEB, dnf나 zypper를 쓰면 RPM을 선택하세요.'
+        }
+    },
     deviceLimit: '온라인 기기',
     unlimited: '무제한',
     nextResetTime: '다음 초기화 시간',

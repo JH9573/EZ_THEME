@@ -278,6 +278,10 @@ export const config  = {
         showOpenWrt: true,
 
         // 客户端下载链接  //可以改成文档链接直接在新标签页打开
+        // 某个平台有多个安装包时可以写成对象，点击后弹出选择（用户中心）或并排显示多个按钮（落地页）：
+        //   macos: { arm64: 'Apple 芯片的 dmg 链接', amd64: 'Intel 芯片的 dmg 链接' }
+        //   linux: { deb: 'deb 包链接', rpm: 'rpm 包链接' }
+        // 写成字符串则和以前一样，直接打开该链接。
         clientLinks: {
             ios: 'https://apps.apple.com/app/xxx',
             android: 'https://play.google.com/store/apps/xxx',

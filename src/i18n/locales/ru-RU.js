@@ -217,6 +217,19 @@ export default {
     pendingTickets: 'Ожидающие ответа тикеты',
     pendingInvites: 'Ожидающие обработки комиссии',
     officialClients: 'Официальные клиенты',
+    chooseClientPackage: 'Выберите пакет',
+    clientVariants: {
+        macos: {
+            arm64: {name: 'Apple Silicon (M1 / M2 / M3 / M4)', desc: 'Большинство Mac с конца 2020 года'},
+            amd64: {name: 'Intel', desc: 'Более старые Mac с процессорами Intel'},
+            hint: 'Не уверены? Меню Apple → «Об этом Mac», строка «Чип» или «Процессор».'
+        },
+        linux: {
+            deb: {name: 'Пакет DEB', desc: 'Ubuntu, Debian, Linux Mint, Deepin, UOS и др.'},
+            rpm: {name: 'Пакет RPM', desc: 'Fedora, openSUSE, RHEL / Rocky / AlmaLinux и др.'},
+            hint: 'Не уверены? Если ставите программы через apt — DEB, через dnf или zypper — RPM.'
+        }
+    },
     deviceLimit: 'Лимит устройств',
     unlimited: 'Без ограничений',
     nextResetTime: 'Время следующего сброса',

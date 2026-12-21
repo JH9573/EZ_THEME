@@ -681,6 +681,36 @@
     </div>
   </transition>
 
+  <!-- 下载安装包选择（同一平台有多个包时，如 macOS 芯片、Linux deb / rpm） -->
+  <transition name="modal-fade">
+    <div class="modal-overlay" v-if="variantChooser" @click.self="closeVariantChooser">
+      <div class="modal-container">
+        <div class="modal-card variant-modal">
+          <div class="modal-header">
+            <h3>{{ $t('dashboard.chooseClientPackage') }}</h3>
+            <button class="close-button" @click="closeVariantChooser">×</button>
+          </div>
+          <div class="modal-body">
+            <button
+                v-for="option in variantChooser.options"
+                :key="option.key"
+                class="variant-option"
+                @click="openVariant(option.url)"
+            >
+              <span class="variant-name">{{ variantText(variantChooser.platform, option.key, 'name') }}</span>
+              <span class="variant-desc" v-if="variantText(variantChooser.platform, option.key, 'desc')">
+                {{ variantText(variantChooser.platform, option.key, 'desc') }}
+              </span>
+            </button>
+            <p class="variant-hint" v-if="variantText(variantChooser.platform, '', 'hint')">
+              {{ variantText(variantChooser.platform, '', 'hint') }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </transition>
+
 </template>
 
 <script>
@@ -864,7 +894,7 @@ export default {
     CommonDialog
   },
   setup() {
-    const {t, locale} = useI18n();
+    const {t, te, locale} = useI18n();
     const router = useRouter();
     const clientConfig = reactive(CLIENT_CONFIG);
     const notices = ref([]);
@@ -990,11 +1020,54 @@ export default {
       router.push('/docs');
     };
 
+    // clientLinks 里某个平台可以写成对象，表示有多个安装包让用户选，
+    // 例如 macos: {arm64, amd64}、linux: {deb, rpm}；写成字符串则直接打开。
+    const variantOrder = {
+      macos: ['arm64', 'amd64'],
+      linux: ['deb', 'rpm']
+    };
+    const variantChooser = ref(null);
+
     const downloadClient = (platform) => {
-      const downloadUrl = clientConfig.clientLinks[platform];
-      if (downloadUrl) {
-        window.open(downloadUrl, '_blank');
+      const link = clientConfig.clientLinks[platform];
+      if (!link) return;
+      if (typeof link === 'string') {
+        window.open(link, '_blank');
+        return;
       }
+      const order = variantOrder[platform] || [];
+      const rank = (key) => (order.includes(key) ? order.indexOf(key) : order.length);
+      const keys = Object.keys(link)
+          .filter((key) => typeof link[key] === 'string' && link[key])
+          .sort((a, b) => rank(a) - rank(b));
+      if (keys.length === 0) return;
+      if (keys.length === 1) {
+        window.open(link[keys[0]], '_blank');
+        return;
+      }
+      variantChooser.value = {
+        platform,
+        options: keys.map((key) => ({key, url: link[key]}))
+      };
+    };
+
+    const closeVariantChooser = () => {
+      variantChooser.value = null;
+    };
+
+    const openVariant = (url) => {
+      window.open(url, '_blank');
+      closeVariantChooser();
+    };
+
+    // 文案在 dashboard.clientVariants.<平台>.<包>.name / desc，平台说明在
+    // dashboard.clientVariants.<平台>.hint；没有配文案的包直接显示配置里的键名。
+    const variantText = (platform, key, field) => {
+      const path = key
+          ? `dashboard.clientVariants.${platform}.${key}.${field}`
+          : `dashboard.clientVariants.${platform}.${field}`;
+      if (te(path) || te(path, 'en-US')) return t(path);
+      return field === 'name' ? key : '';
     };
 
     const goToShop = () => {
@@ -1838,6 +1911,10 @@ export default {
       goToShop,
       openDocumentation,
       downloadClient,
+      variantChooser,
+      closeVariantChooser,
+      openVariant,
+      variantText,
       hasPendingItems,
       router,
       currentNoticeIndex,
@@ -3883,6 +3960,82 @@ export default {
   }
 }
 
+
+.variant-modal {
+  .modal-header {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .close-button {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--secondary-text-color);
+      cursor: pointer;
+      padding: 0;
+
+      &:hover {
+        color: var(--text-color);
+      }
+    }
+  }
+
+  .modal-body {
+    padding: 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .variant-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--theme-color);
+      background-color: rgba(var(--theme-color-rgb), 0.06);
+    }
+
+    .variant-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .variant-desc {
+      font-size: 13px;
+      color: var(--secondary-text-color);
+      line-height: 1.4;
+    }
+  }
+
+  .variant-hint {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--secondary-text-color);
+    line-height: 1.5;
+  }
+}
 
 .modal-fade-enter-active,
 .modal-fade-leave-active {
