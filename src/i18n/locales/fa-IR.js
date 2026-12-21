@@ -217,6 +217,19 @@ export default {
     pendingTickets: 'تیکت های در حال پاسخ',
     pendingInvites: 'دعوت های در حال پردازش توسط مدیر',
     officialClients: 'کلاینت های رسمی',
+    chooseClientPackage: 'انتخاب بسته',
+    clientVariants: {
+        macos: {
+            arm64: {name: 'تراشه Apple (M1 / M2 / M3 / M4)', desc: 'بیشتر مک‌های اواخر ۲۰۲۰ به بعد'},
+            amd64: {name: 'Intel', desc: 'مک‌های قدیمی‌تر با پردازنده Intel'},
+            hint: 'مطمئن نیستید؟ منوی Apple ← About This Mac و سطر Chip یا Processor را ببینید.'
+        },
+        linux: {
+            deb: {name: 'بسته DEB', desc: 'Ubuntu، Debian، Linux Mint، Deepin، UOS و غیره'},
+            rpm: {name: 'بسته RPM', desc: 'Fedora، openSUSE، RHEL / Rocky / AlmaLinux و غیره'},
+            hint: 'مطمئن نیستید؟ اگر نرم‌افزار را با apt نصب می‌کنید DEB، و با dnf یا zypper، RPM را انتخاب کنید.'
+        }
+    },
     deviceLimit: 'دستگاه های آنلاین',
     unlimited: 'نامحدود',
     nextResetTime: 'زمان بازنشانی بعدی',

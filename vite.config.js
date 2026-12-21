@@ -36,6 +36,18 @@ const createRuntimeConfigPlugin = ({ enableConfigJS, extraScriptFileName }) => (
 
       fs.writeFileSync(distPath, content, 'utf-8');
       console.log(`生成獨立設定檔: ${extraScriptFileName}`);
+
+      // 落地页是 public/ 里原样拷过去的静态页，写死加载 config.js；
+      // 这里改成本次生成的随机文件名，否则落地页拿不到配置。
+      const landingPath = path.resolve(__dirname, 'dist', 'landingpage.html');
+      if (fs.existsSync(landingPath)) {
+        const landing = fs.readFileSync(landingPath, 'utf-8');
+        const patched = landing.replace(/(['"])config\.js\?/g, `$1${extraScriptFileName}?`);
+        if (patched !== landing) {
+          fs.writeFileSync(landingPath, patched, 'utf-8');
+          console.log(`落地页设定档引用已改为: ${extraScriptFileName}`);
+        }
+      }
     } catch (err) {
       console.warn('生成獨立設定檔失敗:', err);
     }

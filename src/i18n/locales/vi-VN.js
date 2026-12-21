@@ -227,6 +227,19 @@ export default {
         pendingTickets: 'Ticket chờ phản hồi',
         pendingInvites: 'Hoa hồng chờ quản trị viên xử lý',
         officialClients: 'Client chính thức',
+        chooseClientPackage: 'Chọn gói cài đặt',
+        clientVariants: {
+            macos: {
+                arm64: {name: 'Chip Apple (M1 / M2 / M3 / M4)', desc: 'Hầu hết các máy Mac từ cuối năm 2020 trở đi'},
+                amd64: {name: 'Intel', desc: 'Mac đời cũ dùng bộ xử lý Intel'},
+                hint: 'Không chắc? Mở menu Apple → Giới thiệu về máy Mac này và xem dòng Chip hoặc Bộ xử lý.'
+            },
+            linux: {
+                deb: {name: 'Gói DEB', desc: 'Ubuntu, Debian, Linux Mint, Deepin, UOS, v.v.'},
+                rpm: {name: 'Gói RPM', desc: 'Fedora, openSUSE, RHEL / Rocky / AlmaLinux, v.v.'},
+                hint: 'Không chắc? Nếu cài phần mềm bằng apt thì chọn DEB, bằng dnf hoặc zypper thì chọn RPM.'
+            }
+        },
         deviceLimit: 'Thiết bị trực tuyến',
         unlimited: 'Không giới hạn',
         nextResetTime: 'Thời gian đặt lại tiếp theo',

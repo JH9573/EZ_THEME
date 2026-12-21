@@ -220,6 +220,19 @@ export default {
         pendingTickets: 'Pending Tickets',
         pendingInvites: 'Pending Commissions',
         officialClients: 'Official Clients',
+        chooseClientPackage: 'Choose a package',
+        clientVariants: {
+            macos: {
+                arm64: {name: 'Apple silicon (M1 / M2 / M3 / M4)', desc: 'Most Macs from late 2020 onward'},
+                amd64: {name: 'Intel', desc: 'Older Macs with Intel processors'},
+                hint: 'Not sure? Open the Apple menu → About This Mac and check the Chip or Processor line.'
+            },
+            linux: {
+                deb: {name: 'DEB package', desc: 'Ubuntu, Debian, Linux Mint, Deepin, UOS, etc.'},
+                rpm: {name: 'RPM package', desc: 'Fedora, openSUSE, RHEL / Rocky / AlmaLinux, etc.'},
+                hint: 'Not sure? If you install software with apt, choose DEB; with dnf or zypper, choose RPM.'
+            }
+        },
         deviceLimit: 'Online Devices',
         unlimited: 'Unlimited',
         nextResetTime: 'Next Reset Time',

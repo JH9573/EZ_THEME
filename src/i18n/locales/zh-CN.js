@@ -220,6 +220,19 @@ export default {
         pendingTickets: '待回复工单',
         pendingInvites: '待管理员处理佣金',
         officialClients: '官方客户端',
+        chooseClientPackage: '选择安装包',
+        clientVariants: {
+            macos: {
+                arm64: {name: 'Apple 芯片（M1 / M2 / M3 / M4）', desc: '2020 年末及之后的大部分 Mac'},
+                amd64: {name: 'Intel 芯片', desc: '较早的 Intel 处理器 Mac'},
+                hint: '不确定？点屏幕左上角苹果菜单 →「关于本机」，看「芯片」或「处理器」一栏。'
+            },
+            linux: {
+                deb: {name: 'DEB 安装包', desc: 'Ubuntu、Debian、Linux Mint、Deepin、统信 UOS 等'},
+                rpm: {name: 'RPM 安装包', desc: 'Fedora、openSUSE、RHEL / Rocky / AlmaLinux 等'},
+                hint: '不确定？平时用 apt 装软件选 DEB，用 dnf 或 zypper 选 RPM。'
+            }
+        },
         deviceLimit: '在线设备',
         unlimited: '不限制',
         nextResetTime: '下次重置时间',

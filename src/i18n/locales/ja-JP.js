@@ -217,6 +217,19 @@ export default {
     pendingTickets: '未返信チケット',
     pendingInvites: '管理者対応待ちのコミッション',
     officialClients: '公式クライアント',
+    chooseClientPackage: 'パッケージを選択',
+    clientVariants: {
+        macos: {
+            arm64: {name: 'Apple シリコン（M1 / M2 / M3 / M4）', desc: '2020 年後半以降のほとんどの Mac'},
+            amd64: {name: 'Intel', desc: 'Intel プロセッサ搭載の旧モデル'},
+            hint: '不明な場合：Apple メニュー →「この Mac について」で「チップ」または「プロセッサ」を確認してください。'
+        },
+        linux: {
+            deb: {name: 'DEB パッケージ', desc: 'Ubuntu、Debian、Linux Mint、Deepin、UOS など'},
+            rpm: {name: 'RPM パッケージ', desc: 'Fedora、openSUSE、RHEL / Rocky / AlmaLinux など'},
+            hint: '不明な場合：apt でソフトを入れるなら DEB、dnf や zypper なら RPM を選んでください。'
+        }
+    },
     deviceLimit: 'オンライン機器',
     unlimited: '無制限',
     nextResetTime: '次回リセット時間',

@@ -217,6 +217,19 @@ export default {
     pendingTickets: '待回覆工單',
     pendingInvites: '待管理員處理佣金',
     officialClients: '官方客戶端',
+    chooseClientPackage: '選擇安裝包',
+    clientVariants: {
+        macos: {
+            arm64: {name: 'Apple 晶片（M1 / M2 / M3 / M4）', desc: '2020 年末及之後的大部分 Mac'},
+            amd64: {name: 'Intel 晶片', desc: '較早的 Intel 處理器 Mac'},
+            hint: '不確定？點螢幕左上角蘋果選單 →「關於這台 Mac」，看「晶片」或「處理器」一欄。'
+        },
+        linux: {
+            deb: {name: 'DEB 安裝包', desc: 'Ubuntu、Debian、Linux Mint、Deepin、統信 UOS 等'},
+            rpm: {name: 'RPM 安裝包', desc: 'Fedora、openSUSE、RHEL / Rocky / AlmaLinux 等'},
+            hint: '不確定？平時用 apt 安裝軟體選 DEB，用 dnf 或 zypper 選 RPM。'
+        }
+    },
     deviceLimit: '線上設備',
     unlimited: '不限制',
     nextResetTime: '下次重設時間',
